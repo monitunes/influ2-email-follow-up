@@ -58,7 +58,7 @@ The reference files hold the rules. Claude writes new copy for every contact fro
 | `influ2_email_1_subject`, `influ2_email_2_subject`, `influ2_email_3_subject` | Single-line text |
 | `influ2_email_1_body`, `influ2_email_2_body`, `influ2_email_3_body` | Rich text |
 
-The skill writes bodies as HTML: one `<p>` per paragraph and one `<a href>` link to the Security or Operations landing page.
+The skill writes bodies as HTML: one `<p>` around the whole body, `<br><br>` between paragraphs, and one `<a href>` link to the Security or Operations landing page. Don't switch back to one `<p>` per paragraph: the sales email template strips paragraph tags when it inserts the token, and the paragraphs run together (fixed Dec 2026).
 
 **Master sequence** (https://app.hubspot.com/sequences/22778013/sequence/311074822/edit). Three automated email steps, each laid out the same way:
 
@@ -83,7 +83,7 @@ The rep's signature is added automatically. The greeting has no "Hi," and falls 
 - Spacing looks right after the greeting and before the signature
 - Emails 2 and 3 pull their own subject and body
 
-If the bodies show raw HTML tags, HubSpot isn't rendering the rich text token in sequences, and the body format in `drafting-rules.md` needs to change before rollout.
+If the bodies show raw HTML tags, or the paragraphs run together, the body format in `drafting-rules.md` needs to change before rollout.
 
 ## Two reps on the same channel
 
